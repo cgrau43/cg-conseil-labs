@@ -1,0 +1,51 @@
+# Licences — CG CONSEIL Labs
+
+Ce dépôt applique **deux régimes distincts**. Ne pas les confondre.
+
+Copyright (c) 2026 CG CONSEIL
+
+## 1. Logiciel — MIT License
+
+Les sources et scripts logiciels sont publiés sous **MIT License**.
+
+Périmètre :
+- `collectors/*.py`
+- `qualification/*.py`
+- toute autre source Python exécutable ajoutée ultérieurement dans ce dépôt
+
+Texte intégral : [LICENSE-MIT](LICENSE-MIT)
+
+## 2. Documentation et contenu — CC BY-NC 4.0
+
+La documentation et les contenus rédactionnels sont publiés sous
+**Creative Commons Attribution-NonCommercial 4.0 International**
+(CC BY-NC 4.0).
+
+Périmètre :
+- `README.md`
+- `PUBLICATION_REVIEW.md`
+- `architectures/`
+- `runbooks/`
+- `reporting/`
+- `docs/`
+- `automation/README.md`
+- `collectors/README.md`
+- `terraform/README.md`
+- `qualification/RESULTS.md`
+- tout autre contenu Markdown / rédactionnel
+
+Résumé et conditions : [LICENSE-CC-BY-NC-4.0](LICENSE-CC-BY-NC-4.0)
+Texte juridique officiel :
+https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+## Frontière
+
+| Élément | Régime |
+|---|---|
+| Fichiers `.py` | MIT |
+| Fichiers `.md` et contenus rédactionnels | CC BY-NC 4.0 |
+| `LICENSE*` | Notices de licence (ni MIT ni CC pour le fond) |
+| `.gitignore` | Métadonnée de dépôt ; pas un livrable documentaire |
+
+Un fichier Markdown placé à côté du code (ex. `collectors/README.md`) reste
+sous **CC BY-NC 4.0**. Un script Python reste sous **MIT**.
