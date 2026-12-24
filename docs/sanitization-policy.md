@@ -27,6 +27,6 @@ PUBLIC_OK signifie contenu techniquement publiable après cette revue ; il ne va
 ni accord du client, ni licence, ni ordre de publication. REVIEW_REQUIRED exige une
 revue complémentaire. PRIVATE interdit la copie. Consulter PUBLICATION_REVIEW.md.
 
-Tout récit issu d'un contexte d'exploitation, s'il était un jour proposé, devrait
+Tout récit issu d'un contexte d'exploitation, comme le dossier de test PRA, doit
 porter une mention d'anonymisation et distinguer les résultats prouvés des objectifs.
 Les modèles vierges ne sont pas des résultats d'exploitation.
