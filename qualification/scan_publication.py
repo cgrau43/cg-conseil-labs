@@ -1,6 +1,7 @@
 """Offline publication scan: paths and risk classes only, never matched values."""
 from pathlib import Path
 import argparse
+import hashlib
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -10,8 +11,16 @@ ALLOWED_URLS = {
     'https://cg-conseil.com',
     'https://www.cg-conseil.com',
     'https://www.linkedin.com/company/cg-conseil-infra',
+    'https://www.linkedin.com/in/christian-grau-07234818',
     'https://creativecommons.org/licenses/by-nc/4.0/',
     'https://creativecommons.org/licenses/by-nc/4.0/legalcode',
+}
+# Binary files reviewed by a human, pinned to their exact content.
+REVIEWED_BINARIES = {
+    'exemples/exemple-compte-rendu-pra.pdf':
+        '0aacc97bebe278563c2d90e889e919a60e5ef0e52e6aae30b1f34ce38602aac3',
+    'exemples/exemple-compte-rendu-pra.png':
+        '6fa36b8c27825fdf9b8eb80a38aa241c5f04a6189513ca4fb9b669b6839d244a',
 }
 PATTERNS = {
     'ADDRESS_IPV4': r'(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?![\w.])',
@@ -76,7 +85,11 @@ def main():
                 if risks(relative, terms):
                     relative = '[REDACTED_PATH]'
                     findings.append('FILENAME_REVIEW')
-            except (OSError, UnicodeError):
+            except UnicodeError:
+                digest = hashlib.sha256(path.read_bytes()).hexdigest()
+                reviewed = REVIEWED_BINARIES.get(relative) == digest
+                findings = [] if reviewed else ['UNREADABLE_OR_BINARY']
+            except OSError:
                 findings = ['UNREADABLE_OR_BINARY']
         for kind in findings:
             print(f'FAIL {relative}: {kind}')

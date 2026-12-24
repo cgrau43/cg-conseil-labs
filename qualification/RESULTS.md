@@ -1,4 +1,4 @@
-# Qualification locale — édition PUBLIC_READY
+# Résultats des tests
 
 ## Exécution
 
@@ -22,8 +22,4 @@ valeurs. Le code et les tests ne contiennent que des ressources API génériques
 des marqueurs synthétiques. Le scan ne garantit pas la détection d'une nouvelle
 forme de secret ou d'une identification indirecte : une revue humaine reste requise.
 
-## Avant publication
-
-Licences appliquées : MIT (code) et CC BY-NC 4.0 (documentation) — voir LICENSE.
-Finaliser l'identité Git avant remote GitHub. Confirmer les droits de réutilisation.
 Aucune recette en environnement ni résultat de restauration n'est revendiqué.
