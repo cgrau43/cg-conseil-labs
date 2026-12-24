@@ -1,60 +1,55 @@
 # CG CONSEIL Labs
 
-Méthodes et artefacts pédagogiques pour passer d'une infrastructure observée
-à une reprise vérifiable : collecte, capacité, réplication, automatisation et
-validation métier.
+**Votre plan de reprise fonctionne-t-il vraiment ? Voici comment je le vérifie.**
 
-Ce dépôt distingue clairement les modèles, les tests offline et ce qui n'a pas
-encore été établi en environnement. Aucun résultat opérationnel client n'est
-revendiqué ici.
+Une sauvegarde rassure. Seul un test de reprise prouve que l'activité peut redémarrer. Ce dépôt montre ma méthode, mes procédures et le compte rendu que vous recevez à la fin.
 
-## Choisir son entrée
+<a href="exemples/exemple-compte-rendu-pra.pdf"><img src="exemples/exemple-compte-rendu-pra.png" alt="Exemple de compte rendu de test de reprise : résultat par application, données retrouvées, points révélés, actions et preuves" width="560"></a>
 
-- **Responsable Infrastructure** : [architecture PRA](architectures/Architecture_ONTAP_PROD_PRA_Generique.md),
-  [méthode d'audit](docs/methodology.md), [reporting MCO](reporting/daily_report.md),
-  [runbooks VM](runbooks/PRA_VM_Runbook_Generique.md) et [SMB](runbooks/PRA_CIFS_Runbook_Generique.md).
-- **Ingénieur / Architecte** : [collecteurs et ressources REST](collectors/README.md),
-  [cadre IaC](terraform/README.md), [qualification automatisée](automation/README.md).
-- **Direction IT** : [compétences illustrées](docs/competencies.md) et
-  [méthodologie](docs/methodology.md) — pour comprendre la démarche sans prérequis
-  d'exploitation.
+[Ouvrir l'exemple de compte rendu en PDF](exemples/exemple-compte-rendu-pra.pdf). L'entreprise et tous les chiffres sont inventés.
 
-## Ce que vous trouverez
+## La méthode, en quatre étapes
 
-| Problème traité | Artefact | Technologie | Niveau de preuve |
-|---|---|---|---|
-| Uniformiser une collecte | [Adaptateur](collectors/ontap_collector.py) | Python, ressources REST ONTAP | Tests offline synthétiques |
-| Visualiser les dépendances de reprise | [Architecture](architectures/Architecture_ONTAP_PROD_PRA_Generique.md) | Stockage, réseau, applications | Schéma pédagogique |
-| Préparer un exercice reproductible | [Runbook VM](runbooks/PRA_VM_Runbook_Generique.md) / [SMB](runbooks/PRA_CIFS_Runbook_Generique.md) | Virtualisation, NAS | Modèles non exécutés |
-| Rapporter sans masquer les inconnues | [Quotidien](reporting/daily_report.md), [mensuel](reporting/monthly_report.md), [PRA](reporting/pra_report.md) | Markdown | Modèles vierges |
-| Déclarer stockage et réplication | [Cadre IaC](terraform/README.md) | Terraform, ONTAP | Modules non publiés dans cette édition |
+1. **Cadrer :** quelles applications d'abord, et combien de temps l'entreprise peut attendre
+2. **Tester :** redémarrer dans une zone isolée, sans toucher à la production
+3. **Mesurer :** temps de reprise, données retrouvées, validation par les métiers
+4. **Corriger :** un plan d'action court, puis un nouveau test
 
-## Essayer sans infrastructure
+## Par où commencer
 
-Python 3.10 ou ultérieur, aucune dépendance externe :
+| Vous êtes | À lire en premier |
+|:--|:--|
+| **Dirigeant ou DSI** | [Exemple de compte rendu](exemples/exemple-compte-rendu-pra.pdf), puis la [méthode](docs/methodology.md) |
+| **Responsable infrastructure** | [Architecture de reprise](architectures/Architecture_ONTAP_PROD_PRA_Generique.md), procédures pour les [machines virtuelles](runbooks/PRA_VM_Runbook_Generique.md) et les [fichiers](runbooks/PRA_CIFS_Runbook_Generique.md) |
+| **Ingénieur** | [Collecteurs](collectors/README.md) et [tests](qualification/RESULTS.md) |
+
+Des modèles vierges sont aussi disponibles : rapport [quotidien](reporting/daily_report.md), [mensuel](reporting/monthly_report.md) et [de reprise](reporting/pra_report.md).
+
+## Ce que ce dépôt contient, et ce qu'il ne contient pas
+
+- Les procédures sont des modèles, à adapter à chaque entreprise avant tout usage.
+- Le code est testé sur des données fictives, sans équipement réel.
+- Aucune donnée ni aucun résultat de client n'est publié. Voir la [politique de publication](docs/sanitization-policy.md).
+
+<details>
+<summary><b>Lancer les tests</b></summary>
+<br>
+
+Python 3.10 ou plus récent, sans dépendance :
 
 ```sh
 python3 -m unittest discover -s qualification -p 'test_*.py' -v
 python3 qualification/scan_publication.py
 ```
 
-Aucun équipement contacté. Aucun credential requis.
+</details>
 
-## Transparence
+## Contact
 
-[Compétences illustrées](docs/competencies.md) · [Méthodologie](docs/methodology.md) ·
-[Sanitation](docs/sanitization-policy.md) · [Revue de publication](PUBLICATION_REVIEW.md) ·
-[Qualification](qualification/RESULTS.md).
+**Christian Grau**, architecte stockage, sauvegarde et cyberrésilience
 
-## À propos
-
-[CG CONSEIL](https://cg-conseil.com) — expert NetApp indépendant (MCO, PRA, audit).
-
-[LinkedIn CG CONSEIL](https://www.linkedin.com/company/cg-conseil-infra)
+[cg-conseil.com](https://cg-conseil.com) | [LinkedIn](https://www.linkedin.com/in/christian-grau-07234818) | [christian.grau@cg-conseil.com](mailto:christian.grau@cg-conseil.com)
 
 ## Licence
 
-Régime dual — voir [LICENSE](LICENSE) :
-
-- **Code** (`collectors/*.py`, `qualification/*.py`) : [MIT](LICENSE-MIT)
-- **Documentation / contenu** : [CC BY-NC 4.0](LICENSE-CC-BY-NC-4.0)
+Code sous [licence MIT](LICENSE-MIT), documentation sous [CC BY-NC 4.0](LICENSE-CC-BY-NC-4.0). Détails dans [LICENSE](LICENSE).

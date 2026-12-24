@@ -1,8 +1,7 @@
-# Revue de publication — édition PUBLIC_READY
+# Revue de publication
 
-**Aucune publication autorisée par ce document** tant qu'un GO humain n'a pas
-été donné pour remote / GitHub. PUBLIC_OK qualifie la sanitation de cette
-édition, pas une qualification opérationnelle.
+Chaque fichier a été relu avant publication. PUBLIC_OK porte sur l'absence de donnée
+sensible, pas sur une qualification opérationnelle.
 
 Cette édition a été reconstruite comme snapshot indépendant : seuls des artefacts
 pédagogiques génériques y figurent. Aucun historique antérieur n'est repris.
@@ -25,6 +24,7 @@ pédagogiques génériques y figurent. Aucun historique antérieur n'est repris.
 | `docs/competencies.md` | PUBLIC_OK | Cartographie des compétences illustrées. |
 | `docs/methodology.md` | PUBLIC_OK | Méthode observer / expliquer / qualifier. |
 | `docs/sanitization-policy.md` | PUBLIC_OK | Politique de sanitation. |
+| `exemples/exemple-compte-rendu-pra.*` | PUBLIC_OK | Exemple fictif, données inventées. |
 | `qualification/RESULTS.md` | PUBLIC_OK | Résultats offline synthétiques. |
 | `qualification/scan_publication.py` | PUBLIC_OK | Scanner de publication. |
 | `qualification/test_collectors.py` | PUBLIC_OK | Tests synthétiques. |
@@ -52,11 +52,3 @@ Décision humaine : **régime dual**.
 | **CC BY-NC 4.0** | README, documentation, architectures, runbooks, reporting, méthodologies, contenus rédactionnels (y compris `*.md` adjacents au code) |
 
 Voir [LICENSE](LICENSE), [LICENSE-MIT](LICENSE-MIT), [LICENSE-CC-BY-NC-4.0](LICENSE-CC-BY-NC-4.0).
-
-## Avant publication GitHub
-
-- Choisir l'identité Git exacte (auteur/committer). L'identité actuelle
-  `CG CONSEIL <labs@users.noreply.local>` est locale et **à finaliser** ;
-  ne pas inventer d'adresse GitHub noreply.
-- Le commit racine pourra être amendé après choix de l'identité, avant remote.
-- Aucun remote tant que le GO humain n'est pas donné.
