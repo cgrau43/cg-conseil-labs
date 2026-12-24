@@ -22,4 +22,5 @@ valeurs. Le code et les tests ne contiennent que des ressources API génériques
 des marqueurs synthétiques. Le scan ne garantit pas la détection d'une nouvelle
 forme de secret ou d'une identification indirecte : une revue humaine reste requise.
 
-Aucune recette en environnement ni résultat de restauration n'est revendiqué.
+Pour le code de ce dépôt, aucune recette en environnement réel n'est revendiquée.
+Le dossier de test PRA anonymisé, dans `exemples/`, est indépendant de ce code.

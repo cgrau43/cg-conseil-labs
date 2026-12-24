@@ -18,9 +18,9 @@ ALLOWED_URLS = {
 # Binary files reviewed by a human, pinned to their exact content.
 REVIEWED_BINARIES = {
     'exemples/exemple-compte-rendu-pra.pdf':
-        '0aacc97bebe278563c2d90e889e919a60e5ef0e52e6aae30b1f34ce38602aac3',
+        '00490ec28456112dd15420cfada9627efb173f56730f968f6524f1e44dfcb257',
     'exemples/exemple-compte-rendu-pra.png':
-        '6fa36b8c27825fdf9b8eb80a38aa241c5f04a6189513ca4fb9b669b6839d244a',
+        'f220b904c9063916346b7b2d00b88d0eae8bb93a8bf8335049f320994237eda0',
 }
 PATTERNS = {
     'ADDRESS_IPV4': r'(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?![\w.])',
