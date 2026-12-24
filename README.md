@@ -4,9 +4,9 @@
 
 Une sauvegarde rassure. Seul un test de reprise prouve que l'activité peut redémarrer. Ce dépôt montre ma méthode, mes procédures et le compte rendu que vous recevez à la fin.
 
-<a href="exemples/exemple-compte-rendu-pra.pdf"><img src="exemples/exemple-compte-rendu-pra.png" alt="Exemple de compte rendu de test de reprise : résultat par application, données retrouvées, points révélés, actions et preuves" width="560"></a>
+<a href="exemples/exemple-compte-rendu-pra.pdf"><img src="exemples/exemple-compte-rendu-pra.png" alt="Dossier de test PRA NetApp : synthèse pour la direction, trois tests de reprise et méthode en quatre temps" width="560"></a>
 
-[Ouvrir l'exemple de compte rendu en PDF](exemples/exemple-compte-rendu-pra.pdf). L'entreprise et tous les chiffres sont inventés.
+[Ouvrir le dossier de test PRA en PDF](exemples/exemple-compte-rendu-pra.pdf) (8 pages) ou [le lire en ligne](exemples/exemple-compte-rendu-pra.md). Il est issu de tests réels, anonymisés : un partage de fichiers CIFS, une machine virtuelle VMware et un serveur SQL, repris sur un site de secours NetApp. Les durées sont arrondies. Une page fait le lien avec NIS 2 et DORA.
 
 ## La méthode, en quatre étapes
 
@@ -19,7 +19,7 @@ Une sauvegarde rassure. Seul un test de reprise prouve que l'activité peut red�
 
 | Vous êtes | À lire en premier |
 |:--|:--|
-| **Dirigeant ou DSI** | [Exemple de compte rendu](exemples/exemple-compte-rendu-pra.pdf), puis la [méthode](docs/methodology.md) |
+| **Dirigeant ou DSI** | [Dossier de test PRA](exemples/exemple-compte-rendu-pra.pdf), puis la [méthode](docs/methodology.md) |
 | **Responsable infrastructure** | [Architecture de reprise](architectures/Architecture_ONTAP_PROD_PRA_Generique.md), procédures pour les [machines virtuelles](runbooks/PRA_VM_Runbook_Generique.md) et les [fichiers](runbooks/PRA_CIFS_Runbook_Generique.md) |
 | **Ingénieur** | [Collecteurs](collectors/README.md) et [tests](qualification/RESULTS.md) |
 
@@ -29,7 +29,7 @@ Des modèles vierges sont aussi disponibles : rapport [quotidien](reporting/dail
 
 - Les procédures sont des modèles, à adapter à chaque entreprise avant tout usage.
 - Le code est testé sur des données fictives, sans équipement réel.
-- Aucune donnée ni aucun résultat de client n'est publié. Voir la [politique de publication](docs/sanitization-policy.md).
+- Le dossier de test PRA est issu de tests réels anonymisés. Aucune donnée permettant d'identifier un client n'est publiée. Voir la [politique de publication](docs/sanitization-policy.md).
 
 <details>
 <summary><b>Lancer les tests</b></summary>

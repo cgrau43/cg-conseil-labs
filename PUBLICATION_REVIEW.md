@@ -24,7 +24,7 @@ pédagogiques génériques y figurent. Aucun historique antérieur n'est repris.
 | `docs/competencies.md` | PUBLIC_OK | Cartographie des compétences illustrées. |
 | `docs/methodology.md` | PUBLIC_OK | Méthode observer / expliquer / qualifier. |
 | `docs/sanitization-policy.md` | PUBLIC_OK | Politique de sanitation. |
-| `exemples/exemple-compte-rendu-pra.*` | PUBLIC_OK | Exemple fictif, données inventées. |
+| `exemples/exemple-compte-rendu-pra.*` | PUBLIC_OK | Dossier issu de tests réels, anonymisé et relu ; durées arrondies. |
 | `qualification/RESULTS.md` | PUBLIC_OK | Résultats offline synthétiques. |
 | `qualification/scan_publication.py` | PUBLIC_OK | Scanner de publication. |
 | `qualification/test_collectors.py` | PUBLIC_OK | Tests synthétiques. |
