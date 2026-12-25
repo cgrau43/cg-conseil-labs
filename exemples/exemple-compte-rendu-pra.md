@@ -2,15 +2,15 @@
 
 Ce dossier montre ce que CG CONSEIL remet après une campagne de tests sur une infrastructure NetApp et VMware : une cartographie des pannes possibles, des tests ciblés, et un rapport écrit pour chacun.
 
-**Un exemple issu de tests réels, anonymisé.** Le client, les noms de serveurs, les adresses et les références techniques ont été retirés ou remplacés. Les durées sont arrondies.
+**Un exemple inspiré de tests réels.** Le client, les noms de serveurs, les adresses et les références techniques ont été retirés ou remplacés. Les horaires, les durées et les volumes ont été modifiés : ils illustrent la méthode et ne sont pas des mesures relevées chez un client.
 
 ## L'essentiel pour la direction
 
-| Test                             | Ce qui a été vérifié                                           | Reprise technique observée      | Verdict |
+| Test                             | Ce qui a été vérifié                                           | Reprise technique (exemple)      | Verdict |
 |----------------------------------|----------------------------------------------------------------|---------------------------------|---------|
-| 1\. Partage de fichiers          | Les fichiers s’ouvrent et s’écrivent depuis le site de secours | Environ 20 min                  | Réussi  |
-| 2\. Machine virtuelle            | Le serveur redémarre sur le site de secours                    | Environ 25 min                  | Réussi  |
-| 3\. Serveur avec base de données | Windows démarre et les bases sont en ligne                     | Environ 35 min après l’allumage | Réussi  |
+| 1\. Partage de fichiers          | Les fichiers s’ouvrent et s’écrivent depuis le site de secours | Environ 26 min                  | Réussi  |
+| 2\. Machine virtuelle            | Le serveur redémarre sur le site de secours                    | Environ 32 min                  | Réussi  |
+| 3\. Serveur avec base de données | Windows démarre et les bases sont en ligne                     | Environ 41 min après l’allumage | Réussi  |
 
 Dans les trois cas, la réplication vers le site de secours était saine à la fin du test.
 
@@ -86,9 +86,9 @@ Limites du périmètre : CG CONSEIL intervient sur NetApp, le SAN et VMware. L�
 
 **Verdict : réussi.** Scénario : le serveur de fichiers de production tombe, sans dernière synchronisation. Le test porte sur un environnement de recette.
 
-- Reprise technique : ≈ 20 min
-- Âge de la copie : ≈ 11 h
-- Resynchronisation : ≈ 1 min
+- Reprise technique : ≈ 26 min
+- Âge de la copie : ≈ 12 h
+- Resynchronisation : ≈ 2 min
 - Protection finale : Saine
 
 Production (**SVM_FICHIERS**, Partage PARTAGE_01) → SnapMirror SVM-DR → site de secours (**SVM_FICHIERS_PRA**, Partage PARTAGE_01)
@@ -109,7 +109,7 @@ Production (**SVM_FICHIERS**, Partage PARTAGE_01) → SnapMirror SVM-DR → site
 
 ## Indicateurs et limites
 
-La copie datait de la nuit précédente, à 2 h 30. En cas de vrai sinistre à ce moment-là, le travail de la matinée aurait pu être perdu. Aucune perte n’a été constatée pendant le test. Le délai de 20 minutes est indicatif : il ne valide pas un objectif contractuel (RTO).
+La copie datait de la nuit précédente, à 3 h. En cas de vrai sinistre à ce moment-là, le travail de la journée aurait pu être perdu. Aucune perte n’a été constatée pendant le test. Le délai de 26 minutes est indicatif : il ne valide pas un objectif contractuel (RTO).
 
 # Écarts, suites et preuves
 
@@ -148,9 +148,9 @@ Le rapport distingue toujours ce qui est prouvé par une capture de ce qui est c
 
 **Verdict : réussi.** Un serveur d’administration est arrêté en production, puis redémarré sur le site de secours à partir de la copie NetApp.
 
-- Reprise observée : ≈ 25 min
-- Données resynchronisées : ≈ 35 Go
-- Resynchronisation : \< 7 min
+- Reprise technique : ≈ 32 min
+- Données resynchronisées : ≈ 42 Go
+- Resynchronisation : \< 9 min
 - Protection finale : Saine
 
 ## Déroulé
@@ -177,15 +177,15 @@ Le rapport distingue toujours ce qui est prouvé par une capture de ce qui est c
 | Point                                                          | Conséquence                                                  |
 |----------------------------------------------------------------|--------------------------------------------------------------|
 | La bascule porte sur le volume entier, pas sur un seul serveur | Placer ensemble les serveurs qui doivent redémarrer ensemble |
-| La copie avait environ 20 heures au moment du test             | Vérifier avec le métier si une copie par nuit suffit         |
+| La copie avait environ 21 heures au moment du test             | Vérifier avec le métier si une copie par nuit suffit         |
 | L’accès par le réseau n’a pas été testé au secours             | À inclure dans le prochain test                              |
 
 # Serveur avec base de données SQL
 
 **Verdict : réussi.** Le serveur d’un logiciel de gestion est reconstruit au secours à partir de clones, **sans interrompre la réplication**.
 
-- Allumage → bases : ≈ 35 min
-- SQL Server actif : ≈ 12 min
+- Allumage → bases : ≈ 41 min
+- SQL Server actif : ≈ 15 min
 - Bases en ligne : Des dizaines
 - Réplication : Jamais coupée
 
@@ -206,7 +206,7 @@ Le rapport distingue toujours ce qui est prouvé par une capture de ce qui est c
 
 | Point                                                                   | Interprétation                                                                     |
 |-------------------------------------------------------------------------|------------------------------------------------------------------------------------|
-| Environ 9 heures d’écart entre la copie du système et celle des données | Ce n’est pas une perte de données. La cohérence de l’application reste à contrôler |
+| Environ 10 heures d’écart entre la copie du système et celle des données | Ce n’est pas une perte de données. La cohérence de l’application reste à contrôler |
 | Durée mesurée à partir de l’allumage                                    | Le clonage et la reconstruction, réalisés avant, ne sont pas comptés               |
 | Reprise faite sans SnapCenter                                           | La reprise reste possible si l’outil de sauvegarde est lui aussi perdu             |
 
@@ -221,7 +221,7 @@ NIS 2 concerne de nombreux secteurs. DORA concerne la finance. Les deux textes e
 | Ce qui est attendu                                                                 | Repère      | Dans ce dossier                  | Reste à faire                             |
 |------------------------------------------------------------------------------------|-------------|----------------------------------|-------------------------------------------|
 | Tester les sauvegardes et la restauration au moins une fois par an                 | Objectif 13 | Cartographie et rapports 1 à 3   | Tester aussi les restaurations SnapCenter |
-| Définir la durée d’arrêt et la perte de données admissibles (entités essentielles) | Objectif 13 | Questionnaire, mesures observées | Faire fixer les objectifs par le métier   |
+| Définir la durée d’arrêt et la perte de données admissibles (entités essentielles) | Objectif 13 | Questionnaire, mesures d’exemple | Faire fixer les objectifs par le métier   |
 | Tester le plan de reprise au moins tous les trois ans (entités essentielles)       | Objectif 13 | Trois tests partiels             | Un test d’ensemble                        |
 | Organiser des exercices de crise                                                   | Objectif 15 | Scénarios réutilisables          | Un exercice avec la direction             |
 
@@ -234,7 +234,7 @@ NIS 2 concerne de nombreux secteurs. DORA concerne la finance. Les deux textes e
 | Inclure des bascules vers l’infrastructure de secours, puis le retour à la normale | Règlement 2024/1774, art. 25 | Rapports 1 et 2           | Durée de fonctionnement au secours |
 | Écrire les résultats, traiter les défaillances, informer la direction              | Règlement 2024/1774, art. 25 | Écarts, actions, synthèse | Présentation à la direction        |
 
-Ce dossier fournit des éléments de preuve. Il ne vaut pas attestation de conformité. Le ReCyF est une version de travail de l’ANSSI. Situation au 24 décembre 2026.
+Un dossier de ce type fournit des éléments de preuve. Il ne vaut pas attestation de conformité. Le ReCyF est une version de travail de l’ANSSI. Situation au 24 décembre 2026.
 
 ## Validation
 
