@@ -28,5 +28,5 @@ ni accord du client, ni licence, ni ordre de publication. REVIEW_REQUIRED exige 
 revue complémentaire. PRIVATE interdit la copie. Consulter PUBLICATION_REVIEW.md.
 
 Tout récit issu d'un contexte d'exploitation, comme le dossier de test PRA, doit
-porter une mention d'anonymisation et distinguer les résultats prouvés des objectifs.
+porter une mention d'anonymisation, signaler les valeurs modifiées et distinguer les résultats prouvés des objectifs.
 Les modèles vierges ne sont pas des résultats d'exploitation.
