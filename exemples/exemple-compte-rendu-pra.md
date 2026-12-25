@@ -39,18 +39,19 @@ Ce sont des tests partiels. Ils ne valent pas une bascule complète du site. Res
 | Quels serveurs du site de secours peut-on arrêter en cas de sinistre ?           | Cela libère de la puissance pour les priorités                |
 | Qui valide, côté métier, que l’application fonctionne ?                          | Un serveur allumé ne prouve pas que le métier peut travailler |
 
-## Cartographie 1 : le site principal fonctionne, une donnée est perdue
+## Cartographie 1 : le site principal fonctionne encore, au moins en partie
 
-| Situation                         | Méthode de récupération                                | Test                             |
-|-----------------------------------|--------------------------------------------------------|----------------------------------|
-| Fichier ou dossier supprimé       | Snapshot local, ou copie distante si nécessaire        | À planifier                      |
-| Fichier modifié ou chiffré        | Copie saine antérieure, restauration ciblée            | À planifier, sur données de test |
-| Partage indisponible              | Contrôle de la SVM, du volume, du partage et des accès | À planifier                      |
-| Volume perdu ou corrompu          | Restauration depuis Snapshot ou copie distante         | Sous prérequis                   |
-| Machine virtuelle ou disque perdu | Restauration avec SnapCenter                           | À planifier                      |
-| Datastore VMware indisponible     | Copie du volume ou du LUN, puis remontage              | En environnement isolé           |
-| Base SQL perdue                   | Copie adaptée, contrôle par l’équipe base de données   | Sous prérequis                   |
-| vCenter inutilisable              | Procédure de restauration de l’appliance               | À étudier                        |
+| Situation | Méthode de récupération | État | Condition |
+|---|---|---|---|
+| Fichier ou dossier supprimé | Snapshot local, ou copie distante si nécessaire | À planifier | Données de test |
+| Fichier modifié ou chiffré | Copie saine antérieure, restauration ciblée | À planifier | Données de test |
+| Partage indisponible | Contrôle de la SVM, du volume, du partage et des accès | À planifier | Partage de test |
+| Volume perdu ou corrompu | Restauration depuis Snapshot ou copie distante | À planifier | Place pour restaurer |
+| Machine virtuelle ou disque perdu | Restauration avec SnapCenter | À planifier | Machine de test |
+| Datastore VMware indisponible | Copie du volume ou du LUN, puis remontage | À planifier | Zone isolée |
+| Base perdue : SQL Server, PostgreSQL ou MySQL | Copie adaptée, puis contrôle des données | À planifier | Avec l’équipe base de données |
+| La moitié du site est arrêtée | Reprise sur place d’abord, au secours pour le reste | À planifier | Priorités validées |
+| vCenter inutilisable | Restauration de l’appliance | À étudier | Méthode à définir |
 
 # Cartographie du site de secours
 
@@ -60,7 +61,8 @@ Ce sont des tests partiels. Ils ne valent pas une bascule complète du site. Res
 |------------------------------------------------|-------------------------------------------------------------|---------------------------|
 | Perte du partage de fichiers                   | SVM-DR, activation des partages au secours                  | Rapport 1                 |
 | Perte de VMware ou du stockage SAN             | SnapMirror, LUN, datastore, démarrage sur l’hôte de secours | Rapport 2                 |
-| Serveur avec base SQL sur disque dédié         | FlexClone, datastore, disque RDM, démarrage de SQL Server   | Rapport 3                 |
+| Serveur avec SQL Server sur disque dédié         | FlexClone, datastore, disque RDM, démarrage de SQL Server   | Rapport 3                 |
+| Serveur avec PostgreSQL ou MySQL | Copie cohérente, démarrage du serveur, contrôle des bases | À planifier |
 | vCenter principal inaccessible                 | Hôte ESXi autonome, puis vCenter au secours                 | Prioritaire               |
 | Plusieurs serveurs prioritaires                | Démarrage ordonné, selon la capacité du secours             | Après le questionnaire    |
 | Annuaire et noms réseau                        | Contrôle avec les équipes concernées                        | À coordonner              |
@@ -70,7 +72,7 @@ Ce sont des tests partiels. Ils ne valent pas une bascule complète du site. Res
 
 ## L'architecture testée
 
-Production (**NetApp AFF**, Fichiers, VMware, SQL Server, Sauvegardes SnapCenter) → SnapMirror → site de secours (**NetApp FAS**, Copies répliquées, Hôte VMware ESXi de secours)
+Production (**NetApp AFF**, Fichiers, VMware, bases de données, Sauvegardes SnapCenter) → SnapMirror → site de secours (**NetApp FAS**, Copies répliquées, Hôte VMware ESXi de secours)
 
 ## Trois façons de tester, selon le risque accepté
 
@@ -146,7 +148,7 @@ Le rapport distingue toujours ce qui est prouvé par une capture de ce qui est c
 
 # Machine virtuelle VMware
 
-**Verdict : réussi.** Un serveur d’administration est arrêté en production, puis redémarré sur le site de secours à partir de la copie NetApp.
+**Verdict : réussi.** Un serveur d’application est arrêté en production, puis redémarré sur le site de secours à partir de la copie NetApp.
 
 - Reprise technique : ≈ 32 min
 - Données resynchronisées : ≈ 42 Go
@@ -194,8 +196,8 @@ Le rapport distingue toujours ce qui est prouvé par une capture de ce qui est c
 | Étape                       | Constat                                                                    | Résultat                |
 |-----------------------------|----------------------------------------------------------------------------|-------------------------|
 | 1\. Choix des copies        | Un Snapshot pour le système, un pour les données SQL                       | Conforme                |
-| 2\. FlexClone               | Création bloquée par une liste d’agrégats autorisés, corrigée puis réussie | Réussi après correction |
-| 3\. Présentation SAN        | Deux LUN en Fibre Channel, quatre chemins chacun                           | Réussi                  |
+| 2\. FlexClone | Création bloquée par une liste d’agrégats autorisés, corrigée puis réussie | Réussi après correction |
+| 3\. Présentation SAN | Deux LUN en Fibre Channel, quatre chemins chacun | Réussi |
 | 4\. Datastore et disque RDM | Nouvelle signature VMFS, disque de données SQL reconstruit et rattaché     | Réussi                  |
 | 5\. Démarrage isolé         | Carte réseau déconnectée : aucun conflit avec la production                | Réussi                  |
 | 6\. Contrôles               | Windows démarré, disque de données lisible, SQL actif, bases en ligne      | Réussi                  |
