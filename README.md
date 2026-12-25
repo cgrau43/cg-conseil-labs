@@ -6,7 +6,7 @@ Une sauvegarde rassure. Seul un test de reprise prouve que l'activité peut red�
 
 <a href="exemples/exemple-compte-rendu-pra.pdf"><img src="exemples/exemple-compte-rendu-pra.png" alt="Dossier de test PRA NetApp : synthèse pour la direction, trois tests de reprise et méthode en quatre temps" width="560"></a>
 
-[Ouvrir le dossier de test PRA en PDF](exemples/exemple-compte-rendu-pra.pdf) (8 pages) ou [le lire en ligne](exemples/exemple-compte-rendu-pra.md). Il est issu de tests réels, anonymisés : un partage de fichiers CIFS, une machine virtuelle VMware et un serveur SQL, repris sur un site de secours NetApp. Les durées sont arrondies. Une page fait le lien avec NIS 2 et DORA.
+[Ouvrir le dossier de test PRA en PDF](exemples/exemple-compte-rendu-pra.pdf) (8 pages) ou [le lire en ligne](exemples/exemple-compte-rendu-pra.md). Il est inspiré de tests réels : un partage de fichiers CIFS, une machine virtuelle VMware et un serveur SQL, repris sur un site de secours NetApp. Les horaires, durées et volumes sont des valeurs d’exemple. Une page fait le lien avec NIS 2 et DORA.
 
 ## La méthode, en quatre étapes
 
@@ -29,7 +29,7 @@ Des modèles vierges sont aussi disponibles : rapport [quotidien](reporting/dail
 
 - Les procédures sont des modèles, à adapter à chaque entreprise avant tout usage.
 - Le code est testé sur des données fictives, sans équipement réel.
-- Le dossier de test PRA est issu de tests réels anonymisés. Aucune donnée permettant d'identifier un client n'est publiée. Voir la [politique de publication](docs/sanitization-policy.md).
+- Le dossier de test PRA est un exemple inspiré de tests réels, avec des horaires, durées et volumes modifiés. Aucune donnée permettant d'identifier un client n'est publiée. Voir la [politique de publication](docs/sanitization-policy.md).
 
 <details>
 <summary><b>Lancer les tests</b></summary>
